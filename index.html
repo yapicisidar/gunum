@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Günüm">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171b" media="(prefers-color-scheme: dark)">
+<title>Günüm</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Bugün</h1>
+  <p id="subtitle"></p>
+</header>
+
+<main>
+  <section id="view-today" class="view active"></section>
+  <section id="view-calendar" class="view"></section>
+  <section id="view-places" class="view"></section>
+  <section id="view-settings" class="view"></section>
+</main>
+
+<nav class="tabs">
+  <button data-view="today" class="active"><span class="ico">☀️</span>Bugün</button>
+  <button data-view="calendar"><span class="ico">📅</span>Takvim</button>
+  <button data-view="places"><span class="ico">📍</span>Yerler</button>
+  <button data-view="settings"><span class="ico">⚙️</span>Ayarlar</button>
+</nav>
+
+<dialog id="note-dialog">
+  <form id="note-form" method="dialog">
+    <h2 id="note-dialog-title">Yeni not</h2>
+    <label>Not
+      <textarea name="text" rows="3" required placeholder="Örn. Ali'yi ara, süt al…"></textarea>
+    </label>
+    <div class="row">
+      <label>Tarih <input type="date" name="date" required></label>
+      <label>Saat <input type="time" name="time"></label>
+    </div>
+    <div class="row">
+      <label>Etiket <select name="tag"></select></label>
+      <label>Tekrar
+        <select name="repeat">
+          <option value="">Yok</option>
+          <option value="daily">Her gün</option>
+          <option value="weekdays">Hafta içi</option>
+          <option value="weekly">Her hafta</option>
+        </select>
+      </label>
+    </div>
+    <label>Yer (o saatteki havayı gösterir) <select name="place"></select></label>
+    <label class="check"><input type="checkbox" name="remind"> Hatırlatıcı (saat gerekli)</label>
+    <p class="hint" id="note-weather"></p>
+    <div class="actions">
+      <button type="button" class="danger" id="note-delete">Sil</button>
+      <span class="spacer"></span>
+      <button type="button" id="note-cancel">Vazgeç</button>
+      <button type="submit" class="primary">Kaydet</button>
+    </div>
+    <button type="button" class="ghost full" id="note-ics">📲 iPhone Takvimine ekle</button>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
